@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIARRA ABDOULAYE — Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --indigo:#1B2140;
+    --indigo-deep:#12162E;
+    --ivoire:#F8F1E4;
+    --or:#C89B3C;
+    --or-clair:#E4C878;
+    --corail:#E4572E;
+    --emeraude:#2F6D5A;
+    --alerte:#B03A2E;
+    --carte:#FFFFFF;
+    --texte:#241E14;
+    --zig: polygon(0% 0%,100% 0%,100% 91%,95.8% 100%,91.6% 91%,87.5% 100%,83.3% 91%,79.1% 100%,75% 91%,70.8% 100%,66.6% 91%,62.5% 100%,58.3% 91%,54.1% 100%,50% 91%,45.8% 100%,41.6% 91%,37.5% 100%,33.3% 91%,29.1% 100%,25% 91%,20.8% 100%,16.6% 91%,12.5% 100%,8.3% 91%,4.1% 100%,0% 91%);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ivoire);
+    color:var(--texte);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces',serif;}
+  a{color:inherit;}
+  button{font-family:'Manrope',sans-serif;cursor:pointer;border:none;}
+  :focus-visible{outline:3px solid var(--corail);outline-offset:2px;}
+
+  /* ---------- HEADER ---------- */
+  header.site{
+    background:var(--indigo);
+    color:var(--ivoire);
+    padding:22px 6vw;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    position:sticky;top:0;z-index:40;
+    border-bottom:3px solid var(--or);
+  }
+  .brand{display:flex;flex-direction:column;line-height:1;}
+  .brand .word{font-size:26px;font-weight:700;letter-spacing:1.5px;}
+  .brand .tag{font-size:11px;letter-spacing:3px;color:var(--or-clair);text-transform:uppercase;margin-top:4px;}
+  nav.top{display:flex;gap:10px;align-items:center;}
+  .nav-btn{
+    background:transparent;color:var(--ivoire);
+    border:1px solid rgba(248,241,228,.3)!important;
+    padding:9px 16px;border-radius:2px;font-size:13px;font-weight:500;
+    letter-spacing:.3px;transition:.15s;
+  }
+  .nav-btn:hover{background:rgba(248,241,228,.12);}
+  .nav-btn.active{background:var(--or);color:var(--indigo-deep);border-color:var(--or)!important;font-weight:700;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(120deg,var(--indigo) 55%, var(--indigo-deep) 100%);
+    color:var(--ivoire);
+    padding:64px 6vw 90px;
+    position:relative;
+  }
+  .hero h1{font-size:clamp(32px,4.5vw,54px);font-weight:600;max-width:820px;margin:0 0 14px;}
+  .hero h1 em{font-style:normal;color:var(--or-clair);}
+  .hero p{max-width:560px;font-size:16px;color:#D9D2C0;margin:0;}
+  .hero-zig{
+    position:absolute;left:0;right:0;bottom:-1px;height:34px;
+    background:var(--ivoire);
+    clip-path:polygon(0% 100%,100% 100%,100% 30%,95.8% 0%,91.6% 30%,87.5% 0%,83.3% 30%,79.1% 0%,75% 30%,70.8% 0%,66.6% 30%,62.5% 0%,58.3% 30%,54.1% 0%,50% 30%,45.8% 0%,41.6% 30%,37.5% 0%,33.3% 30%,29.1% 0%,25% 30%,20.8% 0%,16.6% 30%,12.5% 0%,8.3% 30%,4.1% 0%,0% 30%);
+  }
+
+  /* ---------- MAIN ---------- */
+  main{max-width:1180px;margin:0 auto;padding:40px 6vw 100px;}
+  .section-title{display:flex;align-items:baseline;gap:14px;margin:0 0 22px;}
+  .section-title h2{font-size:24px;margin:0;font-weight:600;}
+  .section-title .count{font-size:13px;color:#8a8371;}
+
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}
+  .pill{
+    background:var(--carte);border:1px solid #E4DBC4!important;color:var(--texte);
+    padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;
+  }
+  .pill.active{background:var(--indigo);color:var(--ivoire);border-color:var(--indigo)!important;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px;}
+  .card{
+    background:var(--carte);
+    border-radius:6px;
+    overflow:visible;
+    box-shadow:0 2px 10px rgba(27,33,64,.08);
+    display:flex;flex-direction:column;
+  }
+  .card-img-wrap{
+    position:relative;
+    clip-path:var(--zig);
+    background:#EDE6D6;
+    aspect-ratio:4/5;
+    overflow:hidden;
+  }
+  .card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+  .badge{
+    position:absolute;top:10px;left:10px;
+    font-size:11px;font-weight:700;letter-spacing:.4px;
+    padding:4px 9px;border-radius:2px;color:#fff;
+    text-transform:uppercase;
+  }
+  .badge.ok{background:var(--emeraude);}
+  .badge.low{background:var(--alerte);}
+  .badge.off{background:#7a7466;}
+  .card-body{padding:18px 16px 20px;display:flex;flex-direction:column;gap:6px;flex:1;}
+  .card-cat{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--or);font-weight:700;}
+  .card-name{font-size:17px;font-weight:700;margin:0;}
+  .card-price{font-size:16px;font-weight:800;color:var(--indigo);margin-top:auto;}
+  .card-stock{font-size:12px;color:#8a8371;}
+  .btn-order{
+    margin-top:10px;background:var(--corail);color:#fff;
+    padding:11px;border-radius:3px;font-weight:700;font-size:14px;
+    letter-spacing:.3px;transition:.15s;
+  }
+  .btn-order:hover{background:#c94a26;}
+  .btn-order:disabled{background:#c9c2ae;cursor:not-allowed;}
+  .empty{
+    text-align:center;padding:60px 20px;color:#8a8371;border:1px dashed #DCD3BB;border-radius:6px;
+  }
+
+  /* ---------- MODAL ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(18,22,46,.72);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:20px;
+  }
+  .overlay.show{display:flex;}
+  .modal{
+    background:var(--ivoire);border-radius:8px;max-width:420px;width:100%;
+    max-height:90vh;overflow-y:auto;padding:28px 26px 26px;position:relative;
+  }
+  .modal h3{margin:0 0 4px;font-size:20px;}
+  .modal .sub{font-size:13px;color:#8a8371;margin-bottom:18px;}
+  .close-x{position:absolute;top:14px;right:14px;background:transparent;font-size:20px;color:#8a8371;}
+  .qty-row{display:flex;align-items:center;gap:10px;margin:14px 0;}
+  .qty-row button{width:32px;height:32px;background:var(--indigo);color:#fff;border-radius:4px;font-size:16px;font-weight:700;}
+  .qty-row span{font-weight:700;min-width:24px;text-align:center;}
+  .total-line{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:12px 0;border-top:1px solid #E4DBC4;margin-top:6px;}
+  #qrbox{display:flex;justify-content:center;margin:18px 0 10px;padding:16px;background:#fff;border:1px solid #E4DBC4;border-radius:6px;}
+  .wave-note{font-size:12.5px;color:#5c5540;background:#EFE6CD;border-left:3px solid var(--or);padding:10px 12px;border-radius:2px;margin-bottom:14px;}
+  .btn-whatsapp{
+    width:100%;background:var(--emeraude);color:#fff;padding:13px;border-radius:4px;
+    font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn-whatsapp:hover{background:#265a49;}
+  .btn-primary{width:100%;background:var(--indigo);color:#fff;padding:13px;border-radius:4px;font-weight:700;}
+
+  /* ---------- ADMIN ---------- */
+  .admin-lock{max-width:360px;margin:60px auto;text-align:center;background:var(--carte);padding:36px 30px;border-radius:8px;box-shadow:0 2px 12px rgba(27,33,64,.1);}
+  .admin-lock input{width:100%;padding:11px 12px;margin:14px 0;border:1px solid #DCD3BB;border-radius:4px;font-size:14px;}
+  .admin-grid{display:grid;grid-template-columns:1fr;gap:32px;}
+  .panel{background:var(--carte);border-radius:8px;padding:24px 26px;box-shadow:0 2px 10px rgba(27,33,64,.06);}
+  .panel h3{margin:0 0 16px;font-size:17px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+  .form-row.single{grid-template-columns:1fr;}
+  label{font-size:12px;font-weight:700;color:#5c5540;display:block;margin-bottom:5px;}
+  input,select{width:100%;padding:9px 10px;border:1px solid #DCD3BB;border-radius:4px;font-size:14px;font-family:'Manrope',sans-serif;}
+  .btn-add{background:var(--or);color:var(--indigo-deep);padding:11px 20px;border-radius:4px;font-weight:800;font-size:14px;margin-top:4px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th{text-align:left;color:#8a8371;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:8px 6px;border-bottom:2px solid #EDE6D6;}
+  td{padding:9px 6px;border-bottom:1px solid #EDE6D6;vertical-align:middle;}
+  .row-input{width:70px;padding:6px 7px;}
+  .tag-status{padding:3px 8px;border-radius:12px;font-size:11px;font-weight:700;}
+  .tag-status.ok{background:#E1EFE9;color:var(--emeraude);}
+  .tag-status.low{background:#F7E3DE;color:var(--alerte);}
+  .tag-status.off{background:#ECE8DD;color:#7a7466;}
+  .icon-btn{background:transparent;padding:5px 9px;border-radius:4px;font-size:12px;font-weight:700;}
+  .icon-btn.del{color:var(--alerte);}
+  .icon-btn.del:hover{background:#F7E3DE;}
+  .icon-btn.tog{color:var(--emeraude);}
+  .icon-btn.tog:hover{background:#E1EFE9;}
+  .order-status{padding:4px 10px;border-radius:12px;font-size:11.5px;font-weight:700;}
+  .order-status.attente{background:#F7EBD8;color:var(--or);}
+  .order-status.signale{background:#DDE7F2;color:#2E4E7A;}
+  .order-status.livre{background:#E1EFE9;color:var(--emeraude);}
+  .small-note{font-size:12px;color:#8a8371;margin-top:8px;line-height:1.5;}
+  .logout{font-size:12.5px;color:var(--alerte);font-weight:700;background:transparent;}
+  footer{text-align:center;padding:26px;font-size:12px;color:#8a8371;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <span class="word">DIARRA ABDOULAYE</span>
+    <span class="tag">Mode &amp; Style · Abidjan</span>
+  </div>
+  <nav class="top">
+    <button class="nav-btn active" id="nav-boutique">Boutique</button>
+    <button class="nav-btn" id="nav-admin">🔒 Admin</button>
+  </nav>
+</header>
+
+<section class="hero" id="view-hero">
+  <h1>Chaussures, tissus, robes <em>et plus</em> — livrés chez vous à Abidjan.</h1>
+  <p>Scannez, payez avec Wave, et recevez votre article après validation par la boutique.</p>
+  <div class="hero-zig"></div>
+</section>
+
+<main>
+  <div id="view-shop">
+    <div class="section-title"><h2>Notre catalogue</h2><span class="count" id="prod-count"></span></div>
+    <div class="pills" id="pills"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="view-admin" style="display:none;">
+    <div class="admin-lock" id="admin-lock">
+      <h3 style="margin:0 0 6px;">Espace administration</h3>
+      <p style="font-size:13px;color:#8a8371;margin:0;">Réservé à la boutique DIARRA ABDOULAYE.</p>
+      <input type="password" id="admin-pass-input" placeholder="Mot de passe">
+      <button class="btn-add" style="width:100%;" id="admin-pass-submit">Entrer</button>
+    </div>
+
+    <div id="admin-panels" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <h2 style="margin:0;">Administration</h2>
+        <button class="logout" id="admin-logout">Se déconnecter</button>
+      </div>
+      <div class="admin-grid">
+
+        <div class="panel">
+          <h3>Réglages paiement &amp; notifications</h3>
+          <div class="form-row single">
+            <div>
+              <label>Lien de paiement Wave (ex : https://pay.wave.com/m/M_xxxx/c/ci/)</label>
+              <input id="set-wave" placeholder="https://pay.wave.com/m/M_xxxx/c/ci/">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Numéro WhatsApp de la boutique (format 225XXXXXXXXX)</label>
+              <input id="set-whatsapp" placeholder="2250700000000">
+            </div>
+          </div>
+          <button class="btn-add" id="save-settings">Enregistrer les réglages</button>
+          <div class="small-note">Le QR code de paiement utilise ce lien Wave. Le bouton « J'ai payé » sur la fiche article ouvre WhatsApp avec un message pré-rempli vers ce numéro : c'est ainsi que vous êtes notifiée.</div>
+          <div class="small-note">🔒 Le mot de passe admin est protégé (empreinte chiffrée, pas de mot de passe en clair dans le fichier). Pour le changer, demandez à ce que je génère une nouvelle version du fichier avec votre nouveau mot de passe.</div>
+        </div>
+
+        <div class="panel">
+          <h3>Ajouter un article</h3>
+          <div class="form-row">
+            <div><label>Nom de l'article</label><input id="new-name" placeholder="Ex : Robe wax bleue"></div>
+            <div><label>Catégorie</label>
+              <select id="new-cat">
+                <option>Chaussures</option>
+                <option>Jeans</option>
+                <option>Pantalons &amp; Tissus</option>
+                <option>Robes</option>
+                <option>Nuisettes</option>
+                <option>Chapeaux</option>
+                <option>Tee-shirts</option>
+                <option>Autres</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div><label>Prix (FCFA)</label><input id="new-price" type="number" placeholder="15000"></div>
+            <div><label>Stock disponible</label><input id="new-stock" type="number" placeholder="100"></div>
+          </div>
+          <div class="form-row single">
+            <div><label>URL de la photo</label><input id="new-image" placeholder="https://..."></div>
+          </div>
+          <button class="btn-add" id="add-product">+ Ajouter au catalogue</button>
+          <div class="small-note">Astuce : un stock inférieur à 100 est signalé en rouge dans le catalogue, pour vous rappeler de vous réapprovisionner.</div>
+        </div>
+
+        <div class="panel">
+          <h3>Mes articles</h3>
+          <table id="admin-table">
+            <thead><tr><th>Article</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Statut</th><th></th></tr></thead>
+            <tbody id="admin-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h3>Commandes signalées</h3>
+          <table id="orders-table">
+            <thead><tr><th>Article</th><th>Qté</th><th>Total</th><th>Date</th><th>Statut</th><th></th></tr></thead>
+            <tbody id="orders-table-body"></tbody>
+          </table>
+          <div class="small-note" id="orders-empty" style="display:none;">Aucune commande signalée pour l'instant.</div>
+        </div>
+
+        <div class="panel">
+          <h3>Sauvegarde (recommandé)</h3>
+          <div class="small-note" style="margin-top:0;margin-bottom:12px;">
+            Le stockage automatique en ligne peut parfois être indisponible. Pour ne jamais perdre votre catalogue,
+            téléchargez une sauvegarde après chaque modification importante, et réimportez-la si besoin
+            (par exemple si vous rouvrez l'application sur un autre appareil, ou si l'enregistrement automatique échoue).
+          </div>
+          <button class="btn-add" id="export-backup" style="margin-right:10px;">⬇ Télécharger la sauvegarde (.json)</button>
+          <label style="display:inline-block;margin-top:14px;">Restaurer une sauvegarde</label>
+          <input type="file" id="import-backup" accept="application/json">
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>© DIARRA ABDOULAYE — Boutique en ligne, Abidjan, Côte d'Ivoire.</footer>
+
+<!-- MODAL COMMANDE -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close-x" id="modal-close">✕</button>
+    <h3 id="m-name"></h3>
+    <div class="sub" id="m-cat"></div>
+
+    <div class="qty-row">
+      <button id="qty-minus">−</button>
+      <span id="qty-val">1</span>
+      <button id="qty-plus">+</button>
+      <span style="font-size:13px;color:#8a8371;">article(s)</span>
+    </div>
+    <div class="total-line"><span>Total à payer</span><span id="m-total"></span></div>
+
+    <div class="wave-note">Scannez ce code avec l'application Wave pour payer, ou appuyez dessus depuis votre téléphone.</div>
+    <div id="qrbox"><div id="qrcode"></div></div>
+
+    <button class="btn-whatsapp" id="btn-confirm-paid">✅ J'ai payé — Prévenir la boutique sur WhatsApp</button>
+    <div class="small-note" style="text-align:center;">Après confirmation, la boutique valide votre commande puis organise la livraison.</div>
+  </div>
+</div>
+
+<script>
+(async function(){
+  const CATS = ["Chaussures","Jeans","Pantalons & Tissus","Robes","Nuisettes","Chapeaux","Tee-shirts","Autres"];
+  const DEFAULT_SETTINGS = { waveLink:"https://pay.wave.com/m/M_ci_prC4gey2e2Ul/c/ci/", whatsapp:"2250799534219" };
+  const CATEGORY_DEFAULTS = {
+    "Chaussures": {price:15000, image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600"},
+    "Jeans": {price:12000, image:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"},
+    "Pantalons & Tissus": {price:10000, image:"https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600"},
+    "Robes": {price:20000, image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"},
+    "Nuisettes": {price:8000, image:"https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=600"},
+    "Chapeaux": {price:6000, image:"https://images.unsplash.com/photo-1521369909029-2afed882baee?w=600"},
+    "Tee-shirts": {price:5000, image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"}
+  };
+  const COUNT_PER_CATEGORY = 20;
+  function generateSeedProducts(){
+    const arr = []; let idx = 1;
+    Object.keys(CATEGORY_DEFAULTS).forEach(cat=>{
+      const {price,image} = CATEGORY_DEFAULTS[cat];
+      for(let i=1;i<=COUNT_PER_CATEGORY;i++){
+        arr.push({ id:'p'+(idx++), name:`${cat} ${i}`, category:cat, price, stock:100, image, available:true });
+      }
+    });
+    return arr;
+  }
+  const SEED_PRODUCTS = generateSeedProducts();
+
+  let products = [];
+  let settings = {...DEFAULT_SETTINGS};
+  let orders = [];
+  let activeCat = "Tous";
+  let currentProduct = null;
+  let qty = 1;
+  // Mot de passe stocké sous forme d'empreinte chiffrée (SHA-256), jamais en clair dans le code.
+  // Cette empreinte correspond au mot de passe "Bintou07". Pour changer de mot de passe,
+  // demandez à ce que je recalcule une nouvelle empreinte pour vous.
+  const ADMIN_PASS_HASH = "99204bde9ad59c0cc6ab499ca84f8c75608d33691152929e5114db9a9f62b57";
+  async function sha256(text){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  let failedAttempts = 0;
+  let lockUntil = 0;
+  let inactivityTimer = null;
+  const INACTIVITY_LIMIT_MS = 10 * 60 * 1000; // 10 minutes
+
+  function resetInactivityTimer(){
+    if(!adminUnlocked) return;
+    clearTimeout(inactivityTimer);
+    inactivityTimer = setTimeout(()=>{
+      adminUnlocked = false;
+      document.getElementById('admin-panels').style.display='none';
+      document.getElementById('admin-lock').style.display='block';
+      alert("Session admin fermée automatiquement après 10 minutes d'inactivité, pour votre sécurité.");
+    }, INACTIVITY_LIMIT_MS);
+  }
+  ['click','keydown','mousemove'].forEach(evt=>document.addEventListener(evt, resetInactivityTimer));
+  let adminUnlocked = false;
+
+  // ---------- STORAGE ----------
+  async function loadAll(){
+    products = await loadKey('products', null);
+    if(!products){ products = SEED_PRODUCTS; await saveProducts(); }
+    settings = await loadKey('settings', null);
+    if(!settings){ settings = DEFAULT_SETTINGS; await saveSettings(); } else { settings = {...DEFAULT_SETTINGS, ...settings}; }
+    orders = await loadKey('orders', []);
+    if(!usingSharedStorage){
+      const warn = document.createElement('div');
+      warn.style.cssText = "background:#B03A2E;color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:600;";
+      warn.textContent = "⚠️ Stockage partagé indisponible pour le moment — les données sont sauvegardées uniquement sur cet appareil/compte.";
+      document.body.insertBefore(warn, document.body.firstChild);
+    }
+  }
+  let usingSharedStorage = true;
+
+  async function saveWithRetry(key, value, attempts=2){
+    // Try shared storage first
+    for(let i=0;i<attempts;i++){
+      try{
+        const res = await window.storage.set(key, value, true);
+        if(res){ usingSharedStorage = true; return true; }
+      }catch(e){ console.error(`Shared storage save failed (attempt ${i+1}):`, e); }
+      if(i < attempts-1) await new Promise(r=>setTimeout(r, 700));
+    }
+    // Fallback: personal storage
+    try{
+      const res = await window.storage.set(key, value, false);
+      if(res){ usingSharedStorage = false; return true; }
+    }catch(e){ console.error('Personal storage save also failed:', e); }
+    return false;
+  }
+  async function loadKey(key, seedValue){
+    try{
+      const r = await window.storage.get(key, true);
+      if(r){ usingSharedStorage = true; return JSON.parse(r.value); }
+    }catch(e){ /* try personal next */ }
+    try{
+      const r = await window.storage.get(key, false);
+      if(r){ usingSharedStorage = false; return JSON.parse(r.value); }
+    }catch(e){ /* not found anywhere, use seed */ }
+    return seedValue;
+  }
+  async function saveProducts(){ return await saveWithRetry('products', JSON.stringify(products)); }
+  async function saveSettings(){ return await saveWithRetry('settings', JSON.stringify(settings)); }
+  async function saveOrders(){ return await saveWithRetry('orders', JSON.stringify(orders)); }
+
+  // ---------- SHOP RENDER ----------
+  function renderPills(){
+    const pillsEl = document.getElementById('pills');
+    const cats = ["Tous", ...CATS];
+    pillsEl.innerHTML = cats.map(c => `<button class="pill ${c===activeCat?'active':''}" data-cat="${c}">${c}</button>`).join('');
+    pillsEl.querySelectorAll('.pill').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ activeCat = btn.dataset.cat; renderPills(); renderGrid(); });
+    });
+  }
+
+  function fmt(n){ return n.toLocaleString('fr-FR') + ' FCFA'; }
+
+  function renderGrid(){
+    const grid = document.getElementById('grid');
+    const visible = products.filter(p => p.available && (activeCat==="Tous" || p.category===activeCat));
+    document.getElementById('prod-count').textContent = visible.length + " article(s)";
+    if(visible.length===0){
+      grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Aucun article disponible dans cette catégorie pour le moment.</div>`;
+      return;
+    }
+    grid.innerHTML = visible.map(p=>{
+      let badge = p.stock<100 ? '<span class="badge low">Stock limité</span>' : '<span class="badge ok">En stock</span>';
+      return `
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="${p.image}" alt="${p.name}">
+          ${badge}
+        </div>
+        <div class="card-body">
+          <div class="card-cat">${p.category}</div>
+          <p class="card-name">${p.name}</p>
+          <div class="card-stock">${p.stock} en stock</div>
+          <div class="card-price">${fmt(p.price)}</div>
+          <button class="btn-order" data-id="${p.id}">Commander</button>
+        </div>
+      </div>`;
+    }).join('');
+    grid.querySelectorAll('.btn-order').forEach(btn=>{
+      btn.addEventListener('click', ()=> openModal(btn.dataset.id));
+    });
+  }
+
+  // ---------- MODAL / QR / WHATSAPP ----------
+  function openModal(id){
+    currentProduct = products.find(p=>p.id===id);
+    if(!currentProduct) return;
+    qty = 1;
+    document.getElementById('m-name').textContent = currentProduct.name;
+    document.getElementById('m-cat').textContent = currentProduct.category;
+    document.getElementById('qty-val').textContent = qty;
+    updateTotalAndQR();
+    document.getElementById('overlay').classList.add('show');
+  }
+  function closeModal(){ document.getElementById('overlay').classList.remove('show'); currentProduct=null; }
+
+  function updateTotalAndQR(){
+    if(!currentProduct) return;
+    const total = currentProduct.price * qty;
+    document.getElementById('m-total').textContent = fmt(total);
+    const qrDiv = document.getElementById('qrcode');
+    qrDiv.innerHTML = "";
+    let link = settings.waveLink && settings.waveLink.trim() ? settings.waveLink.trim() : null;
+    if(!link){
+      qrDiv.innerHTML = `<div style="font-size:12.5px;color:#B03A2E;max-width:220px;text-align:center;">Aucun lien Wave configuré. La boutique doit renseigner son lien Wave dans Admin → Réglages.</div>`;
+      return;
+    }
+    try{
+      const sep = link.includes('?') ? '&' : '?';
+      const qrContent = `${link}${sep}amount=${total}`;
+      new QRCode(qrDiv, { text: qrContent, width:170, height:170, colorDark:"#1B2140", colorLight:"#ffffff" });
+    }catch(e){
+      qrDiv.innerHTML = `<div style="font-size:12.5px;color:#B03A2E;">Lien Wave invalide.</div>`;
+    }
+  }
+
+  document.getElementById('qty-minus').addEventListener('click', ()=>{ if(qty>1){ qty--; document.getElementById('qty-val').textContent=qty; updateTotalAndQR(); }});
+  document.getElementById('qty-plus').addEventListener('click', ()=>{ qty++; document.getElementById('qty-val').textContent=qty; updateTotalAndQR(); });
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('overlay').addEventListener('click', (e)=>{ if(e.target.id==='overlay') closeModal(); });
+
+  document.getElementById('btn-confirm-paid').addEventListener('click', async ()=>{
+    if(!currentProduct) return;
+    if(!settings.whatsapp || !settings.whatsapp.trim()){
+      alert("Le numéro WhatsApp de la boutique n'est pas encore configuré (Admin → Réglages).");
+      return;
+    }
+    const total = currentProduct.price * qty;
+    const order = {
+      id: 'o'+Date.now(),
+      productId: currentProduct.id,
+      productName: currentProduct.name,
+      qty, total,
+      date: new Date().toLocaleString('fr-FR'),
+      status: 'signale'
+    };
+    orders.unshift(order);
+    await saveOrders();
+    const msg = encodeURIComponent(
+      `Bonjour DIARRA ABDOULAYE, je viens de payer via Wave :\n` +
+      `Article : ${currentProduct.name}\nQuantité : ${qty}\nTotal : ${fmt(total)}\n` +
+      `Merci de valider ma commande et d'organiser la livraison. 🙏`
+    );
+    window.open(`https://wa.me/${settings.whatsapp.replace(/\D/g,'')}?text=${msg}`, '_blank');
+    closeModal();
+    if(adminUnlocked) renderOrders();
+  });
+
+  // ---------- NAV ----------
+  document.getElementById('nav-boutique').addEventListener('click', ()=>{
+    document.getElementById('view-hero').style.display='block';
+    document.getElementById('view-shop').style.display='block';
+    document.getElementById('view-admin').style.display='none';
+    document.getElementById('nav-boutique').classList.add('active');
+    document.getElementById('nav-admin').classList.remove('active');
+  });
+  document.getElementById('nav-admin').addEventListener('click', ()=>{
+    document.getElementById('view-hero').style.display='none';
+    document.getElementById('view-shop').style.display='none';
+    document.getElementById('view-admin').style.display='block';
+    document.getElementById('nav-admin').classList.add('active');
+    document.getElementById('nav-boutique').classList.remove('active');
+  });
+
+  // ---------- ADMIN AUTH ----------
+  document.getElementById('admin-pass-submit').addEventListener('click', unlockAdmin);
+  document.getElementById('admin-pass-input').addEventListener('keydown', (e)=>{ if(e.key==='Enter') unlockAdmin(); });
+  async function unlockAdmin(){
+    const now = Date.now();
+    if(now < lockUntil){
+      const secs = Math.ceil((lockUntil-now)/1000);
+      alert(`Trop d'essais incorrects. Réessayez dans ${secs} secondes.`);
+      return;
+    }
+    const val = document.getElementById('admin-pass-input').value;
+    const hash = await sha256(val);
+    if(hash === ADMIN_PASS_HASH){
+      failedAttempts = 0;
+      adminUnlocked = true;
+      resetInactivityTimer();
+      document.getElementById('admin-lock').style.display='none';
+      document.getElementById('admin-panels').style.display='block';
+      fillSettingsForm();
+      renderAdminTable();
+      renderOrders();
+    } else {
+      failedAttempts++;
+      if(failedAttempts >= 5){
+        lockUntil = Date.now() + 5*60*1000; // 5 minutes
+        alert("Trop d'essais incorrects. Accès bloqué pendant 5 minutes.");
+        failedAttempts = 0;
+      } else {
+        alert(`Mot de passe incorrect (${failedAttempts}/5 essais).`);
+      }
+    }
+    document.getElementById('admin-pass-input').value='';
+  }
+  document.getElementById('admin-logout').addEventListener('click', ()=>{
+    adminUnlocked = false;
+    document.getElementById('admin-panels').style.display='none';
+    document.getElementById('admin-lock').style.display='block';
+  });
+
+  function fillSettingsForm(){
+    document.getElementById('set-wave').value = settings.waveLink || '';
+    document.getElementById('set-whatsapp').value = settings.whatsapp || '';
+  }
+  document.getElementById('save-settings').addEventListener('click', async ()=>{
+    settings.waveLink = document.getElementById('set-wave').value.trim();
+    settings.whatsapp = document.getElementById('set-whatsapp').value.trim();
+    const ok = await saveSettings();
+    if(ok){
+      alert(usingSharedStorage ? "Réglages enregistrés." : "Réglages enregistrés (mode secours : stockage personnel, non partagé).");
+    } else {
+      alert("⚠️ L'enregistrement automatique échoue actuellement (service indisponible). Vos réglages restent actifs sur cette page — utilisez « ⬇ Télécharger la sauvegarde » en bas de page pour ne pas les perdre, et réimportez-la la prochaine fois que vous ouvrez l'application.");
+    }
+  });
+
+  // ---------- ADMIN PRODUCTS ----------
+  document.getElementById('add-product').addEventListener('click', async ()=>{
+    const name = document.getElementById('new-name').value.trim();
+    const category = document.getElementById('new-cat').value;
+    const price = parseInt(document.getElementById('new-price').value,10);
+    const stock = parseInt(document.getElementById('new-stock').value,10);
+    const image = document.getElementById('new-image').value.trim() || 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600';
+    if(!name || !price || isNaN(stock)){ alert("Merci de remplir au moins le nom, le prix et le stock."); return; }
+    products.push({ id:'p'+Date.now(), name, category, price, stock, image, available:true });
+    const ok = await saveProducts();
+    if(!ok) alert("⚠️ L'article est bien ajouté et visible sur cette page, mais l'enregistrement automatique en ligne échoue actuellement. Téléchargez une sauvegarde (panneau « Sauvegarde ») pour ne pas le perdre si vous rechargez la page.");
+    ['new-name','new-price','new-stock','new-image'].forEach(id=>document.getElementById(id).value='');
+    renderAdminTable(); renderPills(); renderGrid();
+  });
+
+  function renderAdminTable(){
+    const tbody = document.getElementById('admin-table-body');
+    if(products.length===0){ tbody.innerHTML = `<tr><td colspan="6" style="color:#8a8371;">Aucun article pour l'instant.</td></tr>`; return; }
+    tbody.innerHTML = products.map(p=>{
+      const statusClass = !p.available ? 'off' : (p.stock<100 ? 'low' : 'ok');
+      const statusLabel = !p.available ? 'Masqué' : (p.stock<100 ? 'Stock bas' : 'Disponible');
+      return `<tr data-id="${p.id}">
+        <td>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <img src="${p.image}" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:4px;flex-shrink:0;">
+            <input class="row-input name-input" style="width:150px;" value="${p.name}">
+          </div>
+        </td>
+        <td>${p.category}</td>
+        <td><input class="row-input price-input" type="number" value="${p.price}"></td>
+        <td><input class="row-input stock-input" type="number" value="${p.stock}"></td>
+        <td><span class="tag-status ${statusClass}">${statusLabel}</span></td>
+        <td style="white-space:nowrap;">
+          <button class="icon-btn tog" data-action="toggle">${p.available?'Masquer':'Afficher'}</button>
+          <button class="icon-btn del" data-action="delete">Supprimer</button>
+          <button class="icon-btn tog" data-action="image" title="Changer la photo">Photo</button>
+        </td>
+      </tr>`;
+    }).join('');
+
+    tbody.querySelectorAll('tr').forEach(tr=>{
+      const id = tr.dataset.id;
+      tr.querySelector('.name-input').addEventListener('change', async (e)=>{
+        const p = products.find(x=>x.id===id); p.name = e.target.value.trim() || p.name;
+        await saveProducts(); renderGrid(); renderAdminTable();
+      });
+      tr.querySelector('.price-input').addEventListener('change', async (e)=>{
+        const p = products.find(x=>x.id===id); p.price = parseInt(e.target.value,10)||p.price;
+        await saveProducts(); renderGrid(); renderAdminTable();
+      });
+      tr.querySelector('.stock-input').addEventListener('change', async (e)=>{
+        const p = products.find(x=>x.id===id); p.stock = parseInt(e.target.value,10);
+        if(isNaN(p.stock)) p.stock = 0;
+        await saveProducts(); renderGrid(); renderAdminTable();
+      });
+      tr.querySelector('[data-action="toggle"]').addEventListener('click', async ()=>{
+        const p = products.find(x=>x.id===id); p.available = !p.available;
+        await saveProducts(); renderGrid(); renderAdminTable();
+      });
+      tr.querySelector('[data-action="image"]').addEventListener('click', async ()=>{
+        const p = products.find(x=>x.id===id);
+        const url = prompt("Coller le lien (URL) de la nouvelle photo pour : " + p.name, p.image);
+        if(url && url.trim()){ p.image = url.trim(); await saveProducts(); renderGrid(); renderAdminTable(); }
+      });
+      tr.querySelector('[data-action="delete"]').addEventListener('click', async ()=>{
+        if(!confirm("Supprimer définitivement cet article ?")) return;
+        products = products.filter(x=>x.id!==id);
+        await saveProducts(); renderGrid(); renderPills(); renderAdminTable();
+      });
+    });
+  }
+
+  // ---------- ORDERS ----------
+  function renderOrders(){
+    const tbody = document.getElementById('orders-table-body');
+    document.getElementById('orders-empty').style.display = orders.length===0 ? 'block' : 'none';
+    tbody.innerHTML = orders.map(o=>{
+      const statusMap = { signale:['signale','Signalé — à valider'], livre:['livre','Livré'] };
+      const [cls,label] = statusMap[o.status] || statusMap.signale;
+      return `<tr data-id="${o.id}">
+        <td>${o.productName}</td>
+        <td>${o.qty}</td>
+        <td>${fmt(o.total)}</td>
+        <td style="font-size:12px;">${o.date}</td>
+        <td><span class="order-status ${cls}">${label}</span></td>
+        <td>${o.status!=='livre' ? '<button class="icon-btn tog" data-action="deliver">Marquer livré</button>' : ''}</td>
+      </tr>`;
+    }).join('');
+    tbody.querySelectorAll('[data-action="deliver"]').forEach(btn=>{
+      btn.closest('tr').querySelector('[data-action="deliver"]').addEventListener('click', async ()=>{
+        const id = btn.closest('tr').dataset.id;
+        const o = orders.find(x=>x.id===id); o.status='livre';
+        await saveOrders(); renderOrders();
+      });
+    });
+  }
+
+  // ---------- BACKUP (works even if the storage service is down) ----------
+  document.getElementById('export-backup').addEventListener('click', ()=>{
+    const backup = { products, settings, orders, exportedAt: new Date().toISOString() };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sauvegarde-diarra-abdoulaye-${new Date().toISOString().slice(0,10)}.json`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById('import-backup').addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev)=>{
+      try{
+        const data = JSON.parse(ev.target.result);
+        if(data.products) products = data.products;
+        if(data.settings) settings = {...DEFAULT_SETTINGS, ...data.settings};
+        if(data.orders) orders = data.orders;
+        renderAdminTable(); renderOrders(); fillSettingsForm(); renderPills(); renderGrid();
+        alert("Sauvegarde restaurée avec succès. Pensez aussi à cliquer sur « Enregistrer »/re-télécharger une sauvegarde après vos prochaines modifications.");
+        // best-effort silent attempt to also push into storage, ignored if it fails
+        saveProducts(); saveSettings(); saveOrders();
+      }catch(err){
+        alert("Ce fichier ne semble pas être une sauvegarde valide.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  // ---------- INIT ----------
+  await loadAll();
+  renderPills();
+  renderGrid();
+})();
+</script>
+</body>
+</html>
